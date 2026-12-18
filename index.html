@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self';connect-src 'none';object-src 'none';base-uri 'none';form-action 'none'"><title>Счёт под лупой · Контроль закупок</title><link rel="stylesheet" href="style.css">
+<header><div><b><i>∑</i> Счёт под лупой</b><span>● &nbsp; Проверка в браузере</span></div></header>
+<main><small>ЗАКУПКИ &nbsp; / &nbsp; ВХОДНОЙ КОНТРОЛЬ</small><h1>Сверка счёта</h1>
+<p>Сравните позиции с итогом документа. Сомнительные значения сохраняются без правок.</p>
+<div class="grid"><section><div class="bar"><h2>Исходные данные</h2><button id="reset">Пример</button></div>
+<label for="src">Таблица из Excel или CSV</label><textarea id="src" spellcheck="false"></textarea>
+<div class="bar"><label for="file" class="link">Открыть CSV</label><input id="file" type="file" accept=".csv,.tsv,.txt"><a href="sample.csv" download>Скачать шаблон</a></div>
+<label for="total">К оплате по документу, ₽</label><input id="total" inputmode="decimal">
+<button id="run">Проверить счёт &nbsp; →</button>
+<p id="err" role="alert"></p><details><summary>Как проверить свой файл</summary><p>Скопируйте пять столбцов вместе с шапкой из шаблона. Поддерживаются UTF-8, табуляция или точка с запятой, без кавычек и разделителей внутри полей. До 1 000 строк. Введите итог из документа. Для этой версии цены включают налог, скидки и доставку указывайте в составе цены. Отрицательные числа не поддерживаются.</p></details></section>
+<article><div class="bar"><h2>Результат проверки</h2><button id="save">↓ JSON</button></div>
+<div id="results" aria-live="polite"></div></article></div>
+<footer>Учебный счёт составлен на вымышленных данных. Порог цены условный. Проверка не подтверждает корректность платежа. Данные не отправляются на сервер.</footer></main>
+<script src="engine.js"></script><script src="ui.js"></script></html>

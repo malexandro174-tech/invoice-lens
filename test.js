@@ -1,0 +1,12 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {sample,check}=require('./engine');
+const single=sample.split('\n').slice(0,2).join('\n');
+test('3 exceptions, matching total',()=>{const r=check(sample,'75000');assert.equal(r.sumKop,7500000);assert.deepEqual(r.globalIssues,[]);assert.deepEqual(r.items.filter(x=>x.issues.length).map(x=>x.line),[2,4,6])});
+test('original preserved',()=>assert.equal(check(single,57000).items[0].raw.price,'57 000'));
+test('summary mismatch',()=>assert.equal(check(sample,74800).globalIssues.length,1));
+test('bad price',()=>assert.equal(check(single.replace('57 000','5 7'),57000).items[0].normalized.priceKop,null));
+test('TSV and half kopek rounding',()=>assert.equal(check(sample.split('\n')[0].replaceAll(';','\t')+'\nБолт\tшт\t0,5\t0,01\t0,01','0,01').flagged,0));
+test('broken columns',()=>assert.throws(()=>check(single+';x',57000)));
+test('empty file',()=>assert.throws(()=>check('',0)));
+test('unknown total',()=>assert.equal(check(single,'').declaredKop,null));
+test('corrected unit',()=>assert.equal(check(single.replace('кг','т'),57000).flagged,0));
