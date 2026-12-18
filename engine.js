@@ -44,7 +44,7 @@ function validate(items,total){
   if(!n.name||!n.unit||!q||p===null||a===null)issues.push('Неполные данные или неверный формат числа');
   if(q&&p!==null&&a!==null){
    const expected=(BigInt(q)*BigInt(p)+500n)/1000n;
-   if(expected!==BigInt(a))issues.push(expected>BigInt(Number.MAX_SAFE_INTEGER)?'Слишком большая сумма':'Расчёт даёт '+money(Number(expected))+' вместо '+money(a));
+   if(expected!==BigInt(a))issues.push(expected>BigInt(Number.MAX_SAFE_INTEGER)?'Слишком большая сумма':'Расчёт даёт '+money(Number(expected))+' вместо '+money(a)+'. Разница '+money(Math.abs(Number(expected)-a)));
   }
   if(a===null||sum===null||!Number.isSafeInteger(sum+a))sum=null;else sum+=a;
   if(/арматур/i.test(n.name)&&n.unit==='кг'&&p>=100000)issues.push('Проверьте кг и тонны. Демо-порог для арматуры 1 000 ₽/кг');

@@ -1,0 +1,7 @@
+pdfjs-dist@4.10.38/build/pdf.min.mjs
+pdfjs-dist@4.10.38/build/pdf.worker.min.mjs
+tesseract.js@6.0.1/dist/tesseract.min.js
+tesseract.js@6.0.1/dist/worker.min.js
+tesseract.js-core@6.0.0/tesseract-core-lstm.wasm.js
+@tesseract.js-data/rus@1.0.0/4.0.0_best_int/rus.traineddata.gz
+fflate@0.8.2/umd/index.js

@@ -1,0 +1,37 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'wasm-unsafe-eval';worker-src 'self' blob:;style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;object-src 'none';base-uri 'none';form-action 'none'">
+<title>Счёт под лупой · Проверка документов</title><link rel="stylesheet" href="scan.css">
+<header><strong>∑　Счёт под лупой</strong><a href="index.html">CSV и вставка таблицы</a><a href="tour.html">Как это работает</a><span id="env">Обработка в браузере</span></header>
+<main>
+<div class="bar"><div><small>ОТДЕЛ ЗАКУПОК</small><h1>Проверка счёта</h1></div><button id="again" hidden>Другой документ</button></div>
+<section id="start">
+<div id="drop"><h2>Перетащите счёт сюда</h2><p>PDF, PNG, JPG или WEBP до 20 МБ. В PDF до 10 страниц.</p>
+<input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.webp" hidden><button class="primary" id="pick">Выбрать документ</button>
+<p><label><input type="checkbox" id="force"> Читать все страницы PDF как сканы</label></p></div>
+<div class="bar"><div><h3>Попробовать на примере</h3>В учебном счёте три позиции. Найдите ошибку в расчёте.</div><div><button id="pdf">Открыть PDF</button> <button id="png">Открыть скриншот</button></div></div>
+<p>Поддерживается таблица из пяти полей. Нужны наименование, единица, количество, цена и сумма. Проверяйте полноту строк по оригиналу.</p>
+</section>
+<section id="busy" hidden><h2 id="step"></h2><progress></progress><p>Файл остаётся в браузере.</p></section>
+<div id="error" role="alert"></div>
+<div id="review" hidden>
+<div class="bar"><b id="filename"></b><span id="timing"></span><div><button id="excel">Скачать Excel</button> <button id="json" class="primary">Скачать JSON</button></div></div>
+<div class="split">
+<section><div class="bar"><h3>Оригинал</h3><select id="page" aria-label="Страница"></select></div>
+<div id="paper"><canvas id="view"></canvas></div>
+<details id="details"><summary>Распознанный текст</summary><pre id="text"></pre></details>
+</section>
+<section><div class="bar"><h3>Позиции счёта</h3><button id="add">+ Строка</button></div>
+<div id="list"></div>
+<div class="bar"><label>Итог в документе, ₽ <input id="total" inputmode="decimal"></label><b id="sum"></b></div>
+<div id="warn"></div>
+<div id="focus" hidden>
+<h3 id="heading"></h3><canvas id="strip"></canvas>
+<div id="issue"></div>
+<div id="edit"></div>
+<div class="bar"><label><input type="checkbox" id="confirmed"> Сверено с оригиналом</label><button id="remove">Исключить</button></div>
+<div id="ai" hidden><div class="bar"><select id="model" aria-label="Модель"></select><button id="ask">Перечитать строку</button></div><p id="answer"></p></div>
+</div></section></div>
+<p>Сверьте все строки и итог перед оплатой. Подтверждение сохраняет отметку и не снимает арифметическую ошибку. Правки попадут в отчёт вместе с исходными данными.</p>
+</div>
+<footer>Веб-версия читает документы на устройстве. Для дополнительной сверки с Qwen запустите Start.cmd из <a href="https://github.com/malexandro174-tech/invoice-lens">локальной сборки</a>.</footer>
+</main><script src="vendor/tesseract.min.js"></script><script src="vendor/index.js"></script><script src="engine.js"></script><script src="reader.js"></script><script src="export.js"></script><script src="scan.js"></script></html>
